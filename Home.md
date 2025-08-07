@@ -56,6 +56,28 @@ Displays a shader on specified outputs of your Wayland session with support for 
 ## **SHADER PATH**
 	Path to the main fragment shader that will be displayed to the output.
 
+# UNIFORMS
+
+**Shaders support these uniforms:**
+
+	- iResolution            = vec3: (width, height, aspect ratio)
+	- iTime                  = float: elapsed time (seconds)
+	- iTimeDelta             = float: time since last frame
+	- iFrame                 = int: frame count
+	- iFrameRate             = float: estimated FPS
+	- iMouse                 = vec4: mouse state (see below)
+	- iMousePos              = vec2: real-time mouse position
+	- iDate                  = vec4: (year, month, day, seconds)
+	- iChannel0..9           = samplerXX: input channels
+	- iChannelResolution[10] = vec3[10]: channel resolutions
+
+**About iMouse:**
+
+	- iMouse.xy              = Last mouse down position
+	- abs(iMouse.zw)         = Mouse position during last button click
+	- sign(iMouse.z)         = Whether mouse button is down
+	- sign(iMouse.w)         = Whether mouse button is clicked
+
 # SHADER BUFFER SYNTAX
 
 Channels support a powerful syntax for creating complex rendering pipelines:
@@ -81,27 +103,19 @@ Channels support a powerful syntax for creating complex rendering pipelines:
 
 	"wlsbg -0 tBackground:bg.png -1 (tBackground b:combine.frag b:effect.frag) '*' image.frag"
 
-# UNIFORMS
+# SPECIAL CHANNEL INPUTS
 
-**Shaders support these uniforms:**
+Channels can also accept special pre-named resources.
 
-	- iResolution            = vec3: (width, height, aspect ratio)
-	- iTime                  = float: elapsed time (seconds)
-	- iTimeDelta             = float: time since last frame
-	- iFrame                 = int: frame count
-	- iFrameRate             = float: estimated FPS
-	- iMouse                 = vec4: mouse state (see below)
-	- iMousePos              = vec2: real-time mouse position
-	- iDate                  = vec4: (year, month, day, seconds)
-	- iChannel0..9           = samplerXX: input channels
-	- iChannelResolution[10] = vec3[10]: channel resolutions
+**tKeyboard**
 
-**About iMouse:**
+	This resource is a 256x3 pixel texture encoding the current state of the keyboard.
+	The states are represented as such:
+		- First 256  = Key down [0 or 1]
+		- Second 256 = Key just pressed [0 or 1]
+		- Third 256  = Key toggled [0 or 1]
 
-	- iMouse.xy              = Last mouse down position
-	- abs(iMouse.zw)         = Mouse position during last button click
-	- sign(iMouse.z)         = Whether mouse button is down
-	- sign(iMouse.w)         = Whether mouse button is clicked
+Look in the examples directory for more information on how to use these special resources.
 
 # EXAMPLES
 
