@@ -45,6 +45,7 @@ Displays a shader on specified outputs of your Wayland session with support for 
 	- `b:<path>`: Create shader buffer from fragment shader
 	- `t:<path>`: Load texture from image file
 	- `v:<path>`: Load video file
+	- `a:<path>`: Load audio file
 	- `(resources...)`: Nested buffer definitions
 	- `tName:<path>`, `bName:<path>`, etc.: Named resources, declared/parsed from left to right
 
@@ -71,6 +72,7 @@ Displays a shader on specified outputs of your Wayland session with support for 
 	- iDate                  = vec4: (year, month, day, seconds)
 	- iChannel0..9           = samplerXX: input channels
 	- iChannelResolution[10] = vec3[10]: channel resolutions
+	- iChannelDuration[10]   = float[10]: duration in seconds of playback channel
 
 **About iMouse:**
 
@@ -88,6 +90,7 @@ Channels support a powerful syntax for creating complex rendering pipelines:
 	- b:buffer.frag        ; Shader buffer from fragment shader
 	- t:image.png          ; Texture from image file
 	- v:video.mp4          ; Load video file
+	- a:audio.mp3          ; Load audio file
 
 **Nested buffers:**
 
